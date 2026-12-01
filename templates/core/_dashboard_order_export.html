@@ -28,4 +28,33 @@
         </div>
     </div>
 </form>
+<form method="get" action="{% url 'dashboard_addressbro_customers_csv' %}" class="border rounded p-3 my-2" aria-labelledby="customer-export-title">
+    <h5 id="customer-export-title" class="mb-1">Customer export for Address Bro</h5>
+    <p class="small text-muted mb-2">Includes saved customers and contacts from orders across all dates. Import the ready file into Address Bro. Download the review file separately to check rows left out of the import.</p>
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-sm">
+            <label class="mb-1" for="customer-export-business">Business</label>
+            <select class="form-select form-select-sm" name="business" id="customer-export-business" required>
+                {% if order_export_businesses|length > 1 %}
+                    <option value="" disabled{% if not order_export_active_id %} selected{% endif %}>Choose a business</option>
+                {% endif %}
+                {% for business in order_export_businesses %}
+                    <option value="{{ business.slug }}"{% if business.pk == order_export_active_id or order_export_businesses|length == 1 %} selected{% endif %}>{{ business.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12 col-sm">
+            <label class="mb-1" for="customer-export-kind">Customer file</label>
+            <select class="form-select form-select-sm" name="kind" id="customer-export-kind">
+                <option value="import" selected>Ready to import</option>
+                <option value="review">Needs review (do not import)</option>
+            </select>
+        </div>
+        <div class="col-12 col-sm-auto">
+            <button type="submit" class="btn btn-sm btn-outline-primary w-100">
+                <i class="feather icon-download" aria-hidden="true"></i> Export customers (CSV)
+            </button>
+        </div>
+    </div>
+</form>
 {% endif %}

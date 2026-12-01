@@ -4,6 +4,7 @@ from django.urls import include
 
 from .forms import LoginForm
 from .dashboard_order_export import dashboard_order_export_csv
+from .addressbro_customer_export import dashboard_addressbro_customers_csv
 from .views import (
     bulk_shipping_labels_4x6,
     bulk_shipping_labels_pdf,
@@ -108,6 +109,7 @@ urlpatterns = [
     path("orders/notifications/push/subscribe/", web_push_subscribe, name="web_push_subscribe"),
     path("orders/management/export.csv", order_management_export_csv, name="order_management_export_csv"),
     path("customers/export.xlsx", customer_export_xlsx, name="customer_export_xlsx"),
+    path("customers/address-bro/export.csv", dashboard_addressbro_customers_csv, name="dashboard_addressbro_customers_csv"),
     path("healthz/", healthz, name="healthz"),
     path("metrics/", metrics, name="metrics"),
     path("orders/<int:pk>/", order_detail, name="order_detail"),
