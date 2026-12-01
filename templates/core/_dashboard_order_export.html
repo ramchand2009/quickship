@@ -1,0 +1,31 @@
+{% if order_export_businesses %}
+<form method="get" action="{% url 'dashboard_order_export_csv' %}" class="border rounded p-3 my-2" aria-labelledby="order-export-title">
+    <h5 id="order-export-title" class="mb-1">Order export</h5>
+    <p class="small text-muted mb-2">Download orders for one business. All order statuses are included.</p>
+    <div class="row g-2 align-items-end">
+        <div class="col-12 col-sm">
+            <label class="mb-1" for="order-export-business">Business</label>
+            <select class="form-select form-select-sm" name="business" id="order-export-business" required>
+                {% if order_export_businesses|length > 1 %}
+                    <option value="" disabled{% if not order_export_active_id %} selected{% endif %}>Choose a business</option>
+                {% endif %}
+                {% for business in order_export_businesses %}
+                    <option value="{{ business.slug }}"{% if business.pk == order_export_active_id or order_export_businesses|length == 1 %} selected{% endif %}>{{ business.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12 col-sm">
+            <label class="mb-1" for="order-export-period">Order date range</label>
+            <select class="form-select form-select-sm" name="period" id="order-export-period">
+                <option value="all" selected>All time</option>
+                <option value="month">This month</option>
+            </select>
+        </div>
+        <div class="col-12 col-sm-auto">
+            <button type="submit" class="btn btn-sm btn-outline-primary w-100">
+                <i class="feather icon-download" aria-hidden="true"></i> Export orders (CSV)
+            </button>
+        </div>
+    </div>
+</form>
+{% endif %}

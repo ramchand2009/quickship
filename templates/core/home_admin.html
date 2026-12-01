@@ -211,6 +211,7 @@
                         </div>
                         <a href="{% url 'order_management' %}" class="btn btn-sm btn-outline-secondary">Open Orders</a>
                     </div>
+                    {% include "core/_dashboard_order_export.html" %}
                     <div class="row g-3 mt-1">
                         {% for card in monthly_status_cards %}
                         <div class="col-md-4 col-xl">

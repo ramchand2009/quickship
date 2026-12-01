@@ -3,6 +3,7 @@ from django.urls import path
 from django.urls import include
 
 from .forms import LoginForm
+from .dashboard_order_export import dashboard_order_export_csv
 from .views import (
     bulk_shipping_labels_4x6,
     bulk_shipping_labels_pdf,
@@ -97,6 +98,7 @@ urlpatterns = [
     path("service-worker.js", service_worker, name="service_worker"),
     path("offline/", offline_page, name="offline_page"),
     path('', home, name='home'),
+    path("orders/dashboard/export.csv", dashboard_order_export_csv, name="dashboard_order_export_csv"),
     path("orders/management/", order_management, name="order_management"),
     path("orders/management/views/save/", order_management_save_view, name="order_management_save_view"),
     path("orders/management/views/delete/", order_management_delete_view, name="order_management_delete_view"),

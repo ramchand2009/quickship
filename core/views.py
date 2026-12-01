@@ -41,6 +41,7 @@ from django.utils import timezone
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET
+from .dashboard_order_export import export_businesses
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.http import require_POST
 from reportlab.graphics import renderPDF
@@ -3022,6 +3023,8 @@ def _build_orders_dashboard_context(request):
 @login_required
 def home(request):
     context = _build_orders_dashboard_context(request)
+    context["order_export_businesses"] = list(export_businesses(request))
+    context["order_export_active_id"] = getattr(get_active_tenant(request), "pk", None)
     if is_super_admin(request.user):
         return render(request, "core/home_admin.html", context)
     if is_vendor_user(request.user):
